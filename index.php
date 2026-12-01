@@ -2,6 +2,8 @@
 
 require_once __DIR__ ."/includes/init.php";
 
+exigir_login();
+
 $produtos = $pdo->query("SELECT * FROM produtos ORDER BY nome") ->fetchAll();
 
 $titulo = 'Produtos';
