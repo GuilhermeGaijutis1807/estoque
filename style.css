@@ -1,3 +1,284 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-    background-color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f8;
+    color: #222222;
+    line-height: 1.5;
+}
+
+a {
+    color: #1d4ed8;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* navegação */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #d1d5db;
+    padding: 15px 30px;
+}
+
+nav a {
+    color: #374151;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+nav a:hover {
+    background-color: #e5e7eb;
+    text-decoration: none;
+}
+
+nav form {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+nav form span {
+    background-color: #e5e7eb;
+    color: #1f2937;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+nav form button {
+    background-color: #ffffff;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+    padding: 5px 12px;
+    font-size: 13px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+nav form button:hover {
+    background-color: #fee2e2;
+}
+
+/* conteúdo principal */
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+main h1 {
+    font-size: 24px;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+main h2 {
+    font-size: 15px;
+    font-weight: normal;
+    color: #6b7280;
+    margin-bottom: 20px;
+}
+
+main p {
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+/* avisos */
+.aviso {
+    padding: 12px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+}
+
+.aviso.sucesso {
+    background-color: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.aviso.erro {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
+}
+
+/* tabelas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+}
+
+table th {
+    background-color: #e5e7eb;
+    color: #1f2937;
+    font-size: 13px;
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #d1d5db;
+}
+
+table td {
+    padding: 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+table tr:hover td {
+    background-color: #f9fafb;
+}
+
+/* estoque Baixo */
+table tr.baixo td {
+    background-color: #fef3c7;
+}
+
+table tr.baixo td:nth-child(3) {
+    color: #b45309;
+    font-weight: bold;
+}
+
+/* ações da Tabela  */
+td.acoes {
+    display: flex;
+    gap: 6px;
+}
+
+td.acoes a,
+td.acoes button {
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+td.acoes a[href^="movimentar.php"] {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+}
+
+td.acoes a[href^="movimentar.php"]:hover {
+    background-color: #bfdbfe;
+}
+
+td.acoes a[href^="produto.php"] {
+    background-color: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+td.acoes a[href^="produto.php"]:hover {
+    background-color: #e5e7eb;
+}
+
+td.acoes button.perigo {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+td.acoes button.perigo:hover {
+    background-color: #fecaca;
+}
+
+/* formulários */
+form.formulario {
+    max-width: 450px;
+    background-color: #ffffff;
+    padding: 24px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+form.formulario label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #374151;
+}
+
+form.formulario input,
+form.formulario select {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 14px;
+    font-family: inherit;
+    border: 1px solid #9ca3af;
+    border-radius: 4px;
+}
+
+form.formulario input:focus,
+form.formulario select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+form.formulario small {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+form.formulario button[type="submit"] {
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+form.formulario button[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+/* rodapé */
+footer {
+    height: 30px;
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-wrap: wrap;
+        padding: 12px 15px;
+    }
+
+    nav form {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
 }
