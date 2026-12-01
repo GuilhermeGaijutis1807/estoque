@@ -1,284 +1,431 @@
-* {
+/* variaveis globais de cores, fonte, bordas e transicoes */
+:root {
+    --cor-primaria: #2563eb;
+    --cor-primaria-hover: #1d4ed8;
+    --cor-primaria-suave: #eff6ff;
+    --cor-primaria-borda: #bfdbfe;
+
+    --cor-nav: #0f172a;
+    --cor-fundo: #f1f5f9;
+    --cor-superficie: #ffffff;
+    --cor-fundo-suave: #f8fafc;
+
+    --cor-texto: #1e293b;
+    --cor-texto-suave: #64748b;
+    --cor-texto-claro: #f8fafc;
+
+    --cor-borda: #cbd5e1;
+    --cor-borda-suave: #e2e8f0;
+
+    --cor-sucesso: #15803d;
+    --cor-sucesso-fundo: #f0fdf4;
+    --cor-sucesso-borda: #86efac;
+
+    --cor-alerta: #b45309;
+    --cor-alerta-fundo: #fffbeb;
+    --cor-alerta-borda: #fcd34d;
+
+    --cor-perigo: #dc2626;
+    --cor-perigo-hover: #b91c1c;
+    --cor-perigo-fundo: #fef2f2;
+    --cor-perigo-borda: #fca5a5;
+
+    --fonte-principal: 'Inter', system-ui, -apple-system, sans-serif;
+
+    --raio-pequeno: 0.375rem;
+    --raio-medio: 0.5rem;
+    --raio-grande: 0.75rem;
+
+    --sombra-card: 0 0.25rem 0.75rem rgba(15, 23, 42, 0.08);
+    --transicao: 0.2s ease;
+}
+
+/* reset basico pra padronizar o box model */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #f4f6f8;
-    color: #222222;
-    line-height: 1.5;
-}
-
-a {
-    color: #1d4ed8;
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-/* navegação */
-nav {
+    min-height: 100vh;
     display: flex;
+    flex-direction: column;
+    font-family: var(--fonte-principal);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+}
+
+/* barra de navegacao no topo */
+nav {
+    background-color: var(--cor-nav);
+    padding: 0.875rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 15px;
-    background-color: #ffffff;
-    border-bottom: 1px solid #d1d5db;
-    padding: 15px 30px;
+    gap: 0.5rem;
+    box-shadow: 0 0.125rem 0.5rem rgba(15, 23, 42, 0.15);
 }
 
 nav a {
-    color: #374151;
-    font-size: 14px;
-    font-weight: bold;
-    padding: 6px 10px;
-    border-radius: 4px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--raio-pequeno);
+    transition: background-color var(--transicao), color var(--transicao);
 }
 
 nav a:hover {
-    background-color: #e5e7eb;
-    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--cor-texto-claro);
 }
 
+/* empurra o nome do usuario e o botao sair pro canto direito */
 nav form {
     margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 0.75rem;
 }
 
 nav form span {
-    background-color: #e5e7eb;
-    color: #1f2937;
-    font-size: 13px;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 4px;
+    color: #94a3b8;
+    font-size: 0.875rem;
+    font-weight: 500;
 }
 
 nav form button {
-    background-color: #ffffff;
-    color: #b91c1c;
-    border: 1px solid #fca5a5;
-    padding: 5px 12px;
-    font-size: 13px;
-    border-radius: 4px;
+    background-color: transparent;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    padding: 0.4rem 0.875rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: var(--raio-pequeno);
     cursor: pointer;
+    transition: background-color var(--transicao), border-color var(--transicao), color var(--transicao);
 }
 
 nav form button:hover {
-    background-color: #fee2e2;
+    background-color: var(--cor-perigo);
+    border-color: var(--cor-perigo);
+    color: var(--cor-texto-claro);
 }
 
-/* conteúdo principal */
+/* area principal onde fica o conteudo das telas */
 main {
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 0 20px;
+    width: calc(100% - 2rem);
+    max-width: 64rem;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-grande);
+    box-shadow: var(--sombra-card);
 }
 
-main h1 {
-    font-size: 24px;
-    color: #111827;
-    margin-bottom: 6px;
+main > h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cor-nav);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--cor-borda-suave);
 }
 
-main h2 {
-    font-size: 15px;
-    font-weight: normal;
-    color: #6b7280;
-    margin-bottom: 20px;
+/* textos informativos, tipo lista vazia ou saldo atual na movimentacao */
+main > p:not(.aviso) {
+    background-color: var(--cor-fundo-suave);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-medio);
+    padding: 0.875rem 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
 }
 
-main p {
-    margin-bottom: 15px;
-    font-size: 15px;
+main > p:not(.aviso) a {
+    color: var(--cor-primaria);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color var(--transicao);
 }
 
-/* avisos */
+main > p:not(.aviso) a:hover {
+    color: var(--cor-primaria-hover);
+    text-decoration: underline;
+}
+
+footer {
+    margin-top: auto;
+    padding: 1.25rem;
+}
+
+/* caixas de aviso pra erro, sucesso e alerta */
 .aviso {
-    padding: 12px 15px;
-    border-radius: 5px;
-    font-size: 14px;
-    margin-bottom: 20px;
-    border: 1px solid transparent;
-}
-
-.aviso.sucesso {
-    background-color: #dcfce7;
-    color: #166534;
-    border-color: #86efac;
+    padding: 0.875rem 1rem;
+    border-radius: var(--raio-medio);
+    margin-bottom: 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    background-color: var(--cor-primaria-suave);
+    border: 1px solid var(--cor-primaria-borda);
+    color: var(--cor-primaria-hover);
 }
 
 .aviso.erro {
-    background-color: #fee2e2;
-    color: #991b1b;
-    border-color: #fca5a5;
+    background-color: var(--cor-perigo-fundo);
+    border-color: var(--cor-perigo-borda);
+    color: var(--cor-perigo-hover);
 }
 
-/* tabelas */
+.aviso.sucesso {
+    background-color: var(--cor-sucesso-fundo);
+    border-color: var(--cor-sucesso-borda);
+    color: var(--cor-sucesso);
+}
+
+.aviso.alerta {
+    background-color: var(--cor-alerta-fundo);
+    border-color: var(--cor-alerta-borda);
+    color: var(--cor-alerta);
+}
+
+/* ajustes da tela de login, que nao tem a barra nav */
+body:not(:has(nav)) main {
+    max-width: 26rem;
+    margin: auto;
+}
+
+body:not(:has(nav)) main > h1 {
+    text-align: center;
+}
+
+body:not(:has(nav)) main > form {
+    max-width: 100%;
+}
+
+body:not(:has(nav)) main > form button[type="submit"] {
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+/* formularios de login, cadastro/edicao e movimentacao */
+main > form {
+    max-width: 32rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+}
+
+main > form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+main > form input,
+main > form select {
+    width: 100%;
+    padding: 0.65rem 0.875rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--cor-texto);
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-pequeno);
+    transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+main > form input:focus,
+main > form select:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.18);
+}
+
+/* botoes principais e secundarios dos formularios */
+.botoes-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+main > form button[type="submit"],
+main > form a,
+.botao-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.25rem;
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border-radius: var(--raio-pequeno);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--transicao), border-color var(--transicao), color var(--transicao), transform var(--transicao);
+}
+
+main > form button[type="submit"] {
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto-claro);
+    border: 1px solid var(--cor-primaria);
+}
+
+main > form button[type="submit"]:hover {
+    background-color: var(--cor-primaria-hover);
+    border-color: var(--cor-primaria-hover);
+    transform: translateY(-0.0625rem);
+}
+
+main > form a,
+.botao-secundario {
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+}
+
+main > form a:hover,
+.botao-secundario:hover {
+    background-color: var(--cor-fundo);
+    border-color: #94a3b8;
+}
+
+/* tabelas da lista de produtos e do historico */
 table {
     width: 100%;
-    border-collapse: collapse;
-    background-color: #ffffff;
-    border: 1px solid #d1d5db;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 0.5rem;
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-medio);
+    overflow: hidden;
 }
 
-table th {
-    background-color: #e5e7eb;
-    color: #1f2937;
-    font-size: 13px;
+th,
+td {
     text-align: left;
-    padding: 12px;
-    border-bottom: 1px solid #d1d5db;
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--cor-borda-suave);
+    vertical-align: middle;
 }
 
-table td {
-    padding: 12px;
-    font-size: 14px;
-    border-bottom: 1px solid #e5e7eb;
+th {
+    background-color: var(--cor-fundo-suave);
+    color: var(--cor-texto-suave);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
-table tr:hover td {
-    background-color: #f9fafb;
+tr:last-child td {
+    border-bottom: none;
 }
 
-/* estoque Baixo */
-table tr.baixo td {
-    background-color: #fef3c7;
+tr:not(:first-child) td {
+    transition: background-color var(--transicao);
 }
 
-table tr.baixo td:nth-child(3) {
-    color: #b45309;
-    font-weight: bold;
+tr:not(:first-child):hover td {
+    background-color: var(--cor-fundo-suave);
 }
 
-/* ações da Tabela  */
+/* destaca a linha em vermelho quando o estoque esta abaixo do minimo */
+tr.baixo td {
+    background-color: var(--cor-perigo-fundo);
+    color: #991b1b;
+    font-weight: 600;
+}
+
+tr.baixo td:first-child {
+    border-left: 0.25rem solid var(--cor-perigo);
+}
+
+tr.baixo:hover td {
+    background-color: #fee2e2;
+}
+
+/* botoes de acao na tabela de produtos */
 td.acoes {
     display: flex;
-    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+td.acoes form {
+    display: inline-flex;
 }
 
 td.acoes a,
-td.acoes button {
-    padding: 5px 10px;
-    font-size: 12px;
-    font-weight: bold;
-    border-radius: 4px;
-    cursor: pointer;
+td.acoes button.perigo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border-radius: var(--raio-pequeno);
     text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--transicao), border-color var(--transicao), color var(--transicao);
 }
 
 td.acoes a[href^="movimentar.php"] {
-    background-color: #dbeafe;
-    color: #1e40af;
-    border: 1px solid #93c5fd;
+    background-color: var(--cor-primaria-suave);
+    color: var(--cor-primaria);
+    border: 1px solid var(--cor-primaria-borda);
 }
 
 td.acoes a[href^="movimentar.php"]:hover {
-    background-color: #bfdbfe;
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: var(--cor-texto-claro);
 }
 
 td.acoes a[href^="produto.php"] {
-    background-color: #f3f4f6;
-    color: #374151;
-    border: 1px solid #d1d5db;
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
 }
 
 td.acoes a[href^="produto.php"]:hover {
-    background-color: #e5e7eb;
+    background-color: var(--cor-fundo);
+    border-color: #94a3b8;
 }
 
 td.acoes button.perigo {
-    background-color: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #fca5a5;
+    background-color: var(--cor-perigo);
+    color: var(--cor-texto-claro);
+    border: 1px solid var(--cor-perigo);
 }
 
 td.acoes button.perigo:hover {
-    background-color: #fecaca;
+    background-color: var(--cor-perigo-hover);
+    border-color: var(--cor-perigo-hover);
 }
 
-/* formulários */
-form.formulario {
-    max-width: 450px;
-    background-color: #ffffff;
-    padding: 24px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+/* cores pra diferenciar entrada e saida no historico */
+td.tipo-entrada {
+    color: var(--cor-sucesso);
+    font-weight: 600;
 }
 
-form.formulario label {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    font-size: 14px;
-    font-weight: bold;
-    color: #374151;
-}
-
-form.formulario input,
-form.formulario select {
-    width: 100%;
-    padding: 9px 10px;
-    font-size: 14px;
-    font-family: inherit;
-    border: 1px solid #9ca3af;
-    border-radius: 4px;
-}
-
-form.formulario input:focus,
-form.formulario select:focus {
-    outline: none;
-    border-color: #2563eb;
-}
-
-form.formulario small {
-    color: #6b7280;
-    font-size: 12px;
-}
-
-form.formulario button[type="submit"] {
-    padding: 10px;
-    font-size: 14px;
-    font-weight: bold;
-    color: #ffffff;
-    background-color: #2563eb;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-form.formulario button[type="submit"]:hover {
-    background-color: #1d4ed8;
-}
-
-/* rodapé */
-footer {
-    height: 30px;
-}
-
-@media (max-width: 768px) {
-    nav {
-        flex-wrap: wrap;
-        padding: 12px 15px;
-    }
-
-    nav form {
-        width: 100%;
-        justify-content: space-between;
-        padding-top: 10px;
-        border-top: 1px solid #e5e7eb;
-    }
-
-    table {
-        display: block;
-        overflow-x: auto;
-    }
+td.tipo-saida {
+    color: var(--cor-perigo-hover);
+    font-weight: 600;
 }
